@@ -1,10 +1,12 @@
-# templates
+# BuildY templates
 
-Project templates of [BuildY](https://github.com/buildytech). Each folder under `templates/` is a complete standalone
-app with its own pinned Bun version, lockfile and `bun run verify`. `templates.json` lists them (picker order, first is
-the default). The hosts copy a folder as the first commit of a new project:
-[vibechat-desktop](https://github.com/buildytech/vibechat-desktop) embeds this repository through the git submodule
-`server/third_party/templates` and reads `templates.json`.
+The starting points of a new [BuildY](https://github.com/buildytech/vibechat-desktop) project. BuildY is an AI website
+builder on your own server: you pick a template, and the coding agent edits that code with a live preview.
+
+Each folder under `templates/` is a complete standalone app with its own pinned Bun version, lockfile and
+`bun run verify`. `templates.json` lists them (picker order, first is the default). `vibechat-server` embeds this
+repository through the git submodule `server/third_party/templates` and copies a folder as the first commit of a new
+project.
 
 | Id | Stack | What |
 | --- | --- | --- |
@@ -22,17 +24,16 @@ bun run verify
 `verify` of the UI8Kit starters: `ui8kit check` (installed primitives unchanged), `rules:check` (no bare tags, raw HTML,
 inline style or literal text; Block root), `lint:px` (ui8px 8+4 gate, max 0), type check, build.
 
-## Adding a template
+The server also has host-only profiles that are not in this manifest and are reached by ZIP import only (a Go site
+with `main.go` at the root, and Rust): see
+[first project](https://github.com/buildytech/vibechat-desktop/blob/main/docs/getting-started/first-project.md).
 
-1. `templates/<id>/` with `package.json` (`verify`, `engines.bun`), `bun.lock` (format v1), `.bun-version`,
-   `AGENTS.md`, `LICENSE`, `index.html`, `vite.config.ts` (dev server on 127.0.0.1, HMR port from env).
-2. An entry in `templates.json` (`runner: "vite-bun"`); `bun scripts/check-manifest.ts`.
-3. CI picks it up from the manifest (`--matrix` lists only templates with a runner that can `verify`). The host gets it with the next submodule pin.
+## Documentation
 
-The `empty` template is the exception: `runner: "none"`, no project files. The folder keeps only `.gitkeep` so git tracks it; hosts skip that file and make an empty first commit. Install and the dev server do not run until the project has a Svelte or React app (ZIP import or files added).
-
-See [AGENTS.md](AGENTS.md), [ADR 0001](docs/adr/0001-templates-repository.md) and
-[ADR 0002](docs/adr/0002-manifest-and-starters.md), [ADR 0004](docs/adr/0004-go-templ-layer.md).
+- [Contributing](CONTRIBUTING.md): adding a template, the checks, the rules.
+- [Decision records](docs/adr/README.md).
+- [Security policy](SECURITY.md).
+- [AGENTS.md](AGENTS.md): instructions for coding agents working in this repository.
 
 ## License
 
